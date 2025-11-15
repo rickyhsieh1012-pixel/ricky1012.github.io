@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>中原大學 在校生 - 個人頁面</title>
+  <style>
+    :root{
+      --primary-1:#6C63FF;
+      --primary-2:#5AB9EA;
+      --muted:#F5F7FA;
+      --card-bg:#FFFFFF;
+      --glass:#F7F9FC;
+      --text:#444;
+      --accent:#6C63FF;
+      --radius:12px;
+      --container:900px;
+    }
+    *{box-sizing:border-box}
+    body{font-family: 'Segoe UI', sans-serif; margin:0; background:#FAFBFD; color:var(--text)}
+
+    header{
+      padding:40px 20px 28px;
+      text-align:center;
+      background:linear-gradient(135deg,var(--primary-1),var(--primary-2));
+      color:white;
+      border-radius:0 0 20px 20px;
+    }
+    header h1{margin:0; font-size:42px}
+    header p{margin:8px 0 0; font-size:18px}
+
+    .avatar-wrap{
+      display:flex; justify-content:center; margin-top:20px; padding:0 20px 24px;
+    }
+    .avatar{
+      width:120px; height:120px; border-radius:16px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      display:flex; align-items:center; justify-content:center; overflow:hidden; border:6px solid rgba(255,255,255,0.18);
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+    .avatar .placeholder{font-size:13px; color:#777}
+
+    nav{display:flex; justify-content:center; gap:24px; padding:16px 0; background:var(--muted);}
+    nav a{color:var(--text); text-decoration:none; font-weight:600}
+
+    .container{max-width:var(--container); margin:24px auto; padding:0 20px}
+    .card{background:var(--card-bg); padding:24px; border-radius:var(--radius); box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+    h2{margin-top:0}
+
+    #skills-section{display:grid; grid-template-columns:1fr 360px; gap:20px; align-items:start}
+    .skill-list{line-height:1.8}
+
+    .chart-card{padding:16px; border-radius:8px; background:var(--glass);}
+    canvas{width:100%; height:260px; display:block}
+
+    #experience .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:12px}
+    .exp-item{background:var(--glass); padding:12px; border-radius:10px; text-align:center}
+    .exp-item img{width:100%; height:120px; object-fit:cover; border-radius:8px}
+    .exp-item h3{margin:8px 0 6px; font-size:16px}
+    .exp-item p{margin:0; font-size:14px; color:#555}
+
+    @media (max-width:900px){
+      #skills-section{grid-template-columns:1fr}
+      #experience .grid{grid-template-columns:1fr}
+      .avatar{width:100px; height:100px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>謝尚融</h1>
+    <p>中原大學 資管系</p>
+    <p>2005.10.12</p>
+    <div class="avatar-wrap">
+      <div class="avatar" id="profilePhoto">
+        <div class="placeholder"><img src="photo/147.jpg" alt="預設大頭照"></div>
+      </div>
+    </div>
+    <p>Phone：0963738279</p>
+  </header>
+
+  <nav>
+    <a href="#profile">關於我</a>
+    <a href="#skills">技能</a>
+    <a href="#experience">經驗</a>
+    <a href="#Contact information">聯絡資訊</a>
+  </nav>
+
+  <main class="container">
+
+    <section id="profile" style="margin-bottom:24px">
+      <article class="card">
+        <h2>關於我</h2>
+        <p style="line-height:1.8; color:var(--text)">我是中原大學在校生，喜歡打球，打電動，擅長與人相處，樂觀開朗。</p>
+        <h2>我的名言</h2>
+        <i><b><p style="font-size: 24;">明明可以靠臉吃飯,偏偏卻要努力上班賺錢,我不知偏偏是誰,反正我是明明。</p></b></i>
+      </article>
+    </section>
+
+    <section id="skills" style="margin-bottom:24px">
+      <div class="card" id="skills-section">
+        <div>
+          <h2>技能</h2>
+          <div class="skill-list">
+            <p>● 麻將</p>
+            <p>● 籃球</p>
+            <p>● Python</p>
+            <aside style="background:#F9FAFB; margin-top:12px; padding:12px; border-left:4px solid var(--accent); border-radius:8px">
+              <h3 style="margin:0 0 8px 0">正在學習</h3>
+              <p style="margin:0">HTML、JavaScript</p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="chart-card"> 
+          <h3 style="margin:0 0 10px 0">技能直條圖</h3> 
+          <canvas id="skillChart" width="600" height="260" aria-label="技能直條圖"></canvas> 
+          <div style="font-size:13px; color:#666; margin-top:8px; text-align:center">麻將 / 籃球 / Python技能百分比</div> 
+        </div> 
+      </div> 
+    </section>
+
+    <section id="experience" style="margin-bottom:24px">
+      <article class="card">
+        <h2>經驗</h2>
+        <div class="grid">
+          <div class="exp-item">
+            <img src="photo/582018166_4081109235533662_575524562844332562_n.jpg" alt="專案照片 1" onerror="this.style.background='#EEE'; this.alt='照片占位';">
+            <h3>宿營</h3>
+            <p>暑假報名宿營,學習如何帶領小大一玩活動,大學規模最大的活動,真的很累,好幾次都想說要不要乾脆直接退掉,但最後還是堅持到最後了,蠻好玩的,學到很多也交到很多朋友,很慶幸當初得自己有堅持下去。</p>
+          </div>
+
+          <div class="exp-item">
+            <img src="photo/582040153_818348091163775_2565076994307578577_n.jpg" alt="專案照片 2" onerror="this.style.background='#EEE'; this.alt='照片占位';">
+            <h3>系烤</h3>
+            <p>當初宿營結束就決定要繼續玩系烤,因為很多玩宿營的也都有報系烤,和宿營不一樣的是我這次玩的是活動組,負責佈置關卡以及主持系烤的小活動,比宿營輕鬆很多。</p>
+          </div>
+
+          <div class="exp-item">
+            <img src="photo/582126036_2715884162091515_4204558414200407744_n.jpg" alt="專案照片 3" onerror="this.style.background='#EEE'; this.alt='照片占位';">
+            <h3>系籃新生盃</h3>
+            <p>大一剛開學就加入資管系籃,鍛鍊球技,學習如何和隊友團隊合作,並且參與新生盃,雖然沒有得名,但對我來說這是一次很好的經驗。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="Contact information" style="margin-bottom:24px">
+      <article class="card">
+        <h2>聯絡資訊</h2>
+        <a href="https://www.facebook.com/xie.shang.rong" target="_blank">
+          <img src="photo/images.png" style="width: 50px; height: 50px;">
+        </a>
+        <a href="https://www.instagram.com/goo2ga2._.1012/?next=%2F" target="_blank">
+          <img src="photo/pngtree-instagram-icon-instagram-logo-png-image_3584853.png" style="width: 50px; height: 50px;">
+        </a>
+        <a href="https://line.me/ti/p/lhpl_Rrw4o" target="_blank">
+          <img src="photo/images111.png" style="width: 50px; height: 50px;">
+        </a>
+        <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" target="_blank">
+          <img src="photo/images1.png" style="width: 50px; height: 50px;">
+        </a>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (function(){
+      const canvas = document.getElementById('skillChart');
+      const ctx = canvas.getContext('2d');
+      const skills = [
+        {name:'麻將', value:90},
+        {name:'籃球', value:92},
+        {name:'Python', value:65}
+      ];
+
+      const width = canvas.width;
+      const height = canvas.height;
+      const padding = 36;
+      const barAreaWidth = width - padding*2;
+      const barCount = skills.length;
+      const gap = 18;
+      const barWidth = Math.floor((barAreaWidth - gap*(barCount-1)) / barCount);
+      const maxBarHeight = height - padding*2 - 20; 
+      ctx.clearRect(0,0,width,height);
+      ctx.font = '14px "Segoe UI"';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0,0,width,height);
+
+      function drawGrid(){
+        ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+        ctx.lineWidth = 1;
+        const steps = 5;
+        for(let i=0;i<=steps;i++){
+          const y = padding + (maxBarHeight / steps) * i;
+          ctx.beginPath();
+          ctx.moveTo(padding - 8, y);
+          ctx.lineTo(width - padding + 8, y);
+          ctx.stroke();
+        }
+      }
+
+      function drawBars(progress){
+        drawGrid();
+        for(let i=0;i<barCount;i++){
+          const s = skills[i];
+          const x = padding + i*(barWidth+gap);
+          const barH = (s.value/100) * maxBarHeight * progress;
+          const y = padding + (maxBarHeight - barH);
+
+          ctx.fillStyle = 'rgba(0,0,0,0.03)';
+          ctx.fillRect(x, padding, barWidth, maxBarHeight);
+
+          const g = ctx.createLinearGradient(x, y, x, y+barH);
+          g.addColorStop(0, 'rgba(108,99,255,0.95)');
+          g.addColorStop(1, 'rgba(90,185,234,0.95)');
+          ctx.fillStyle = g;
+          ctx.fillRect(x, y, barWidth, barH);
+
+          ctx.fillStyle = '#222';
+          ctx.font = '12px "Segoe UI"';
+          ctx.fillText(Math.round(s.value*progress) + '%', x + barWidth/2, y - 14);
+
+          ctx.fillStyle = '#444';
+          ctx.font = '13px "Segoe UI"';
+          ctx.fillText(s.name, x + barWidth/2, padding + maxBarHeight + 18);
+        }
+      }
+
+      let start = null;
+      const duration = 900; 
+      function step(ts){
+        if(!start) start = ts;
+        const elapsed = ts - start;
+        const progress = Math.min(1, elapsed / duration);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        ctx.clearRect(0,0,width,height);
+        drawBars(ease);
+        if(progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+
+      const avatar = document.getElementById('profilePhoto');
+      avatar.addEventListener('click', function(){
+        const url = prompt('貼上照片網址 (或留空取消)：');
+        if(url){
+          const img = avatar.querySelector('.placeholder img');
+          img.src = url;
+          img.alt = '大頭照';
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
